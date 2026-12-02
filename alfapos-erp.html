@@ -796,14 +796,21 @@
       top: 16px;
       right: 16px;
       z-index: 30;
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
       background: #fff;
       border: 1px solid var(--line);
       color: var(--ink);
       border-radius: 12px;
-      padding: 8px 14px;
-      font: 650 13px/1 Inter, "Segoe UI", system-ui, sans-serif;
+      padding: 0;
       cursor: pointer;
     }
+    .fs svg { width: 18px; height: 18px; display: block; }
+    .fs .fs-exit { display: none; }
+    .fs.on .fs-enter { display: none; }
+    .fs.on .fs-exit { display: block; }
     .cta {
       display: inline-flex;
       padding: 12px 20px;
@@ -1599,7 +1606,10 @@
 
   </div>
 
-  <button class="fs" type="button" id="fs">To‘liq ekran</button>
+  <button class="fs" type="button" id="fs" aria-label="To‘liq ekran">
+    <svg class="fs-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+    <svg class="fs-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3M16 3v3a2 2 0 0 0 2 2h3M8 21v-3a2 2 0 0 0-2-2H3M16 21v-3a2 2 0 0 1 2-2h3"/></svg>
+  </button>
 
   <div class="footer">
     <div class="progress" id="progress"></div>
@@ -1660,7 +1670,8 @@
     }
     function syncFs() {
       const on = !!(document.fullscreenElement || document.webkitFullscreenElement);
-      fsBtn.textContent = on ? 'Chiqish' : 'To‘liq ekran';
+      fsBtn.classList.toggle('on', on);
+      fsBtn.setAttribute('aria-label', on ? 'Chiqish' : 'To‘liq ekran');
     }
     fsBtn.onclick = toggleFs;
     document.addEventListener('fullscreenchange', syncFs);
