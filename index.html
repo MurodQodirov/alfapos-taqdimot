@@ -791,6 +791,19 @@
       padding: 4px 10px;
       cursor: pointer;
     }
+    .fs {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 30;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font: 650 13px/1 Inter, "Segoe UI", system-ui, sans-serif;
+      cursor: pointer;
+    }
     .cta {
       display: inline-flex;
       padding: 12px 20px;
@@ -1586,6 +1599,8 @@
 
   </div>
 
+  <button class="fs" type="button" id="fs">To‘liq ekran</button>
+
   <div class="footer">
     <div class="progress" id="progress"></div>
     <div>AlfaPOS · ERP</div>
@@ -1633,15 +1648,30 @@
     document.getElementById('prev').onclick = () => go(-1);
     document.getElementById('next').onclick = () => go(1);
 
+    const fsBtn = document.getElementById('fs');
+    function toggleFs() {
+      const on = document.fullscreenElement || document.webkitFullscreenElement;
+      if (!on) {
+        const root = document.documentElement;
+        (root.requestFullscreen || root.webkitRequestFullscreen)?.call(root);
+      } else {
+        (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
+      }
+    }
+    function syncFs() {
+      const on = !!(document.fullscreenElement || document.webkitFullscreenElement);
+      fsBtn.textContent = on ? 'Chiqish' : 'To‘liq ekran';
+    }
+    fsBtn.onclick = toggleFs;
+    document.addEventListener('fullscreenchange', syncFs);
+    document.addEventListener('webkitfullscreenchange', syncFs);
+
     window.addEventListener('keydown', (e) => {
       if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); go(1); }
       if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); go(-1); }
       if (e.key === 'Home') show(0);
       if (e.key === 'End') show(slides.length - 1);
-      if (e.key === 'f' || e.key === 'F') {
-        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
-        else document.exitFullscreen?.();
-      }
+      if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFs(); }
     });
 
     let touchX = null;
